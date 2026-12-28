@@ -12,6 +12,7 @@
 #endif
 #include "error.h"
 #include "error_base.h"
+#include "iwdg.h"
 #include "lptim.h"
 #include "mcu_mapping.h"
 #include "nvic_priority.h"
