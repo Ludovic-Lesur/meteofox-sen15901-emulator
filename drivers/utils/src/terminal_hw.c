@@ -12,6 +12,7 @@
 #endif
 #include "error.h"
 #include "error_base.h"
+#include "lptim.h"
 #include "mcu_mapping.h"
 #include "nvic_priority.h"
 #include "terminal.h"
@@ -107,5 +108,21 @@ TERMINAL_status_t TERMINAL_HW_set_destination_address(uint8_t instance, uint8_t 
     return status;
 }
 #endif
+
+/*******************************************************************/
+TERMINAL_status_t TERMINAL_HW_delay_milliseconds(uint8_t instance, uint32_t delay_ms) {
+    // Local variables.
+    TERMINAL_status_t status = TERMINAL_SUCCESS;
+    LPTIM_status_t lptim_status = LPTIM_SUCCESS;
+    // Unused parameter.
+    UNUSED(instance);
+    // Reload watchdog.
+    IWDG_reload();
+    // Perform delay.
+    lptim_status = LPTIM_delay_milliseconds(delay_ms, LPTIM_DELAY_MODE_SLEEP);
+    LPTIM_exit_error(TERMINAL_ERROR_BASE_DELAY);
+errors:
+    return status;
+}
 
 #endif /* EMBEDDED_UTILS_TERMINAL_DRIVER_DISABLE */
